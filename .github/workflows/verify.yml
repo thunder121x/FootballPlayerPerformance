@@ -1,0 +1,28 @@
+name: Verify Football Market Value Lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v
+      - name: Verify the saved notebook
+        run: |
+          python - <<'PY'
+          import nbformat
+
+          notebook = nbformat.read("main.ipynb", as_version=4)
+          nbformat.validate(notebook)
+          for cell in notebook.cells:
+              if cell.cell_type == "code":
+                  assert cell.execution_count is not None
+                  assert not any(output.output_type == "error" for output in cell.outputs)
+          PY

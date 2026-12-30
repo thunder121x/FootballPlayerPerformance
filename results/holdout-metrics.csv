@@ -1,0 +1,4 @@
+,MAE (€),Median absolute error (€),RMSE (€),MAE improvement vs baseline (%)
+Last known valuation,639147.784644,100000.000000,1878651.121832,0.000000
+Valuation history model,570402.475679,99982.244921,1708721.266488,10.755777
+History + match performance,566375.848415,96935.925003,1699461.141802,11.385776
